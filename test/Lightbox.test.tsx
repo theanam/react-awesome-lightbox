@@ -195,6 +195,20 @@ describe("zoom, rotate, reset", () => {
     expect(transformOf()).toContain("rotate(0deg)");
   });
 
+  it("leaves Ctrl, Cmd and Alt shortcuts to the browser", () => {
+    const onClose = vi.fn();
+    render(<Lightbox images={images} onClose={onClose} />);
+    for (const modifier of ["ctrlKey", "metaKey", "altKey"]) {
+      for (const key of ["r", "+", "-", "=", "0", "ArrowLeft", "ArrowRight", "Escape"]) {
+        // fireEvent returns false when the event was cancelled
+        expect(fireEvent.keyDown(document, { key, [modifier]: true })).toBe(true);
+      }
+    }
+    expect(screen.getByText("One")).toBeInTheDocument();
+    expect(transformOf()).toContain("scale(1) rotate(0deg)");
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("double tap zooms in about the tap point and double tap again resets", () => {
     render(<Lightbox image="https://example.com/a.jpg" doubleClickZoom={2} />);
     tap(img(), 700, 400);
@@ -320,5 +334,7 @@ describe("focus trap", () => {
     expect(document.activeElement).toBe(buttons[0]);
     fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
     expect(document.activeElement).toBe(last);
+    fireEvent.keyDown(document, { key: "Tab", altKey: true });
+    expect(document.activeElement).toBe(buttons[0]);
   });
 });

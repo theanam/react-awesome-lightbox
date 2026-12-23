@@ -117,6 +117,8 @@ const [index, setIndex] = useState(null);
 | <kbd>Esc</kbd>                 | Reset if the image is transformed, otherwise close            |
 | <kbd>Tab</kbd>                 | Move between toolbar buttons (focus stays inside the dialog)  |
 
+Key presses with <kbd>Ctrl</kbd>, <kbd>Cmd</kbd> or <kbd>Alt</kbd> are left to the browser (except <kbd>Tab</kbd>), so reload, page zoom and back / forward keep working.
+
 ## Touch and mouse
 
 - Drag to pan when zoomed in. Swipe left / right to change image.

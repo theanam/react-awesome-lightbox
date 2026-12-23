@@ -418,6 +418,8 @@ export function Lightbox(props: LightboxProps) {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent | ReactKeyboardEvent) => {
       if (e.defaultPrevented) return;
+      // Leave browser and OS shortcuts alone. Tab stays trapped: Safari uses Option+Tab to reach buttons.
+      if ((e.ctrlKey || e.metaKey || e.altKey) && e.key !== "Tab") return;
       const t = liveRef.current;
       const zoomed = t.zoom > 1;
       switch (e.key) {
