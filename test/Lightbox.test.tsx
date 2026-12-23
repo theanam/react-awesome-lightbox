@@ -324,6 +324,22 @@ describe("closing", () => {
   });
 });
 
+describe("typing outside the dialog", () => {
+  it("ignores keys typed into form fields and contenteditable elements", () => {
+    const onClose = vi.fn();
+    render(<Lightbox image="https://example.com/a.jpg" onClose={onClose} />);
+    for (const tag of ["input", "textarea", "select", "div"]) {
+      const field = document.body.appendChild(document.createElement(tag));
+      // jsdom does not implement isContentEditable
+      if (tag === "div") Object.defineProperty(field, "isContentEditable", { value: true });
+      for (const key of ["r", "+", "Escape"]) expect(fireEvent.keyDown(field, { key })).toBe(true);
+      field.remove();
+    }
+    expect(transformOf()).toContain("scale(1) rotate(0deg)");
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
 describe("focus trap", () => {
   it("cycles focus between the toolbar buttons with Tab", () => {
     render(<Lightbox image="https://example.com/a.jpg" allowRotate={false} />);

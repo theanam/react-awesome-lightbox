@@ -502,7 +502,7 @@ export function Lightbox(props: LightboxProps) {
     const listener = (e: KeyboardEvent) => {
       // Ignore keys typed into inputs that may live outside the dialog.
       const target = e.target as HTMLElement | null;
-      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      if (target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable)) return;
       handleKeyDown(e);
     };
     document.addEventListener("keydown", listener);
