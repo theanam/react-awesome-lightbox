@@ -1,6 +1,6 @@
 {
   "name": "react-awesome-lightbox",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Lightweight, accessible lightbox image viewer for React with zoom, pan, rotate, pinch and keyboard support. Single or multi image mode.",
   "keywords": [
     "react",

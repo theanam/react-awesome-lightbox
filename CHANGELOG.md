@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+### Fixed
+- Browser shortcuts work again while the lightbox is open. Key presses with Ctrl, Cmd or Alt (reload, page zoom,
+  back / forward) are left to the browser instead of rotating, zooming or changing the image. Thanks @kolinabir (#27).
+- Keys typed into `contenteditable` elements outside the dialog are ignored, as they already were for form fields (#27).
+
 ## 2.0.0
 
 Complete rewrite in TypeScript as a function component. Same component, same core props, modern internals.
